@@ -281,7 +281,11 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
-export default function HomeDemo() {
+interface HomeDemoProps {
+  onExitDemo: () => void;
+}
+
+export default function HomeDemo({ onExitDemo }: HomeDemoProps) {
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
   const [isProgressModalOpen, setIsProgressModalOpen] = useState(false);
   const [isActivityModalOpen, setIsActivityModalOpen] = useState(false);

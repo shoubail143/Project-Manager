@@ -10,10 +10,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <ClerkProvider>
-      <html lang="en" className="h-full antialiased">
+    // 👇 THIS IS THE MAGIC FIX FOR VERCEL
+    <ClerkProvider
+      publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
+    >
+      {/* 👇 Added suppressHydrationWarning for Dark Mode */}
+      <html lang="en" className="h-full antialiased" suppressHydrationWarning>
         <body className="min-h-full flex flex-col">{children}</body>
       </html>
     </ClerkProvider>

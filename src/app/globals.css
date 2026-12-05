@@ -24,3 +24,31 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* src/app/globals.css */
+
+@font-face {
+  font-family: "Nunito Sans";
+  /* Notice the quotes around the url path! */
+  src: url("/fonts/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf")
+    format("truetype");
+  /* This tells the browser to use this single file for all weights (light, bold, etc.) */
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* src/app/globals.css */
+
+/* Make placeholders darker in light mode */
+::placeholder {
+  color: #a1a1aa !important; /* zinc-400 */
+  opacity: 1; /* Firefox requires this */
+}
+
+/* Make placeholders lighter in dark mode */
+.dark ::placeholder {
+  color: #71717a !important; /* zinc-500 */
+}
